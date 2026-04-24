@@ -1,0 +1,1 @@
+export const videoMP4 = 'data:video/mp4;base64,';
