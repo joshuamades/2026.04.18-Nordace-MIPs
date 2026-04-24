@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-pulsing: pulsing 1.2s ease-in-out infinite;
+  --animate-guide-pulse: guide-pulse 1.2s ease-in-out infinite;
+  --animate-win-pulse: win-pulse 0.9s ease-in-out infinite;
+  --animate-win-pulse-sm: win-pulse-sm 0.9s ease-in-out infinite;
+  --animate-tap: tap 1.2s ease-in-out infinite;
+
+  @keyframes pulsing {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  @keyframes guide-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.96); }
+  }
+
+  @keyframes win-pulse {
+    0%, 100% { transform: scale(1.08); }
+    50% { transform: scale(1.2); }
+  }
+
+  @keyframes win-pulse-sm {
+    0%, 100% { transform: scale(1.05); }
+    50% { transform: scale(1.15); }
+  }
+
+  @keyframes tap {
+    0%, 100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    40% {
+      transform: translate(-50%, -50%) scale(0.82);
+    }
+    60% {
+      transform: translate(-50%, -50%) scale(0.82);
+    }
+    80% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: #2a2a2a;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
