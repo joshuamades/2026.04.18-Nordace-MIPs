@@ -191,7 +191,6 @@ export const Scene1 = ({ onComplete }) => {
     audio.loop = true;
     audio.volume = 0.6;
     spinningAudioRef.current = audio;
-    audio.play().catch(() => {});
     return () => {
       audio.pause();
       spinningAudioRef.current = null;
@@ -213,7 +212,8 @@ export const Scene1 = ({ onComplete }) => {
     stoppingStartedRef.current = true;
     setTapped(true);
     const audio = spinningAudioRef.current;
-    if (audio && audio.paused) {
+    if (audio) {
+      audio.currentTime = 0;
       audio.play().catch(() => {});
     }
     setReelAt(0, "stopping");
